@@ -44,6 +44,12 @@ local function clamp(value, min, max)
      end
 end
 
+local function serveBall()
+     ball.x = 400
+     ball.y = win_height/2
+     ball.dx = -ball.dx
+end
+
 function love.update(dt)
 
    if love.keyboard.isDown("up") then
@@ -91,13 +97,11 @@ function love.update(dt)
    -- score 1 point 
    if ball.x + ball.width + ball.height < 0  then
           player2.score = player2.score + 1
-          ball.x = 400
-          ball.y = 400
+          serveBall()
 
    elseif ball.x + ball.width + ball.height > win_width then
           player1.score = player1.score + 1
-          ball.x = 400
-          ball.y = 400
+          serveBall()
    end
    
 
