@@ -1,6 +1,6 @@
 function love.load()
-     local state = "title"
-     local winner = nil
+     state = "title"
+     winner = nil
 
     win_height = 600
     win_width = 800
@@ -103,9 +103,25 @@ function love.update(dt)
           serveBall()
    end
 
+   -- win screen
+   if player1.score >= score_to_win then
+     winner = "player1"
+     state = "win"
+   elseif player2.score >= score_to_win then
+     winner = "player2"
+     state = "win"
+   end
+
 end
 
 function love.draw()
+
+     if state == "title" then
+          love.graphics.printf("ping pong", win_width/2, win_height/2, "center")
+          love.graphics.printf("press space to start", win_width/2, win_height/2 - 10, "center")
+     elseif state=="win" then
+          love.graphics.printf(  "wins!", win_width/2, win_height/2 - 20, "center")
+     end
      
 
      -- net between the two paddles
@@ -131,6 +147,9 @@ function love.draw()
     love.graphics.printf(tostring(player1.score), 0, 20, win_width/2 - 30, "right")
     love.graphics.printf(tostring(player2.score), win_width/2+30, 20, win_width/2 +30, "left")
 
+
+    
+
 end
 
 function checkCollision(a, b)
@@ -148,4 +167,17 @@ function checkCollision(a, b)
         and a_left < b_right
         and a_bottom > b_top
         and a_top < b_bottom
+end
+
+function love.keypressed(key)
+     if key == "space" then
+          if state == "title" then
+               state = "play"
+          elseif state == "win" then
+               player1.score = 0
+               player2.score = 0
+               serveBall()
+               state = "play"
+          end
+     end
 end
