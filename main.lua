@@ -3,7 +3,7 @@ function love.load()
      local winner = nil
 
      wf = require("libraries/windfield")
-     world = wf.newWorld()
+     world = wf.newWorld(0, 0)
      ground = world:newRectangleCollider(100,400, 600, 100)
      ground:setType('static')
 
@@ -11,6 +11,8 @@ function love.load()
     win_width = 800
 
     player1= {}
+    player1.collider= world: newRectangleCollider(10, 300, 10, 90)
+    player1.collider: setFixedRotation(true)
     player1.x = 10
     player1.y = 300
     player1.width = 10
@@ -19,7 +21,7 @@ function love.load()
     player1.score = 0
 
     player2= {}
-    player2.x = 780
+    player2.x = win_width - 20
     player2.y = 300
     player2.width = 10
     player2.height = 90
@@ -39,7 +41,6 @@ function love.load()
 end
 
 function love.update(dt)
-     world:update(dt)
 
    if love.keyboard.isDown("up") then
         player2.y = player2.y - (player2.speed * dt)
@@ -57,9 +58,9 @@ function love.update(dt)
         player1.y = player1.y + (player1.speed *dt)
    end
 
-   -- paddles wont go offscreen
+--[[    -- paddles wont go offscreen
    player1.y = math.max(0, math.min(win_height - player1.height, player1.y))
-   player2.y = math.max(0, math.min(win_height - player2.height, player2.y))
+   player2.y = math.max(0, math.min(win_height - player2.height, player2.y)) ]]
 
    ball.x = ball.x + ball.dx * ball.speed * dt
    ball.y = ball.y + ball.dy * ball.speed * dt
@@ -72,6 +73,10 @@ function love.update(dt)
         ball.y = win_height - (ball.width + ball.height)
         ball.dy = -ball.dy
    end
+
+     world:update(dt)
+     player1.x = player1.collider: getX()
+     player1.y = player1.collider: getY()
 
    if checkCollision(player1, ball) then
         ball.dx = -ball.dx
@@ -107,7 +112,7 @@ if gayvalue == true then
 end
 
 function love.draw()
-     world:draw()
+     
 
      -- net between the two paddles
      love.graphics.setColor(1,1,1)
@@ -132,6 +137,7 @@ function love.draw()
     love.graphics.printf(tostring(player1.score), 0, 20, win_width/2 - 30, "right")
     love.graphics.printf(tostring(player2.score), win_width/2+30, 20, win_width/2 +30, "left")
 
+    world:draw()
 end
 
 function checkCollision(a, b)
