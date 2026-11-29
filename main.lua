@@ -1,4 +1,6 @@
 function love.load()
+     love.graphics.setDefaultFilter("nearest")
+     
      state = "title"
      winner = nil
 
