@@ -117,10 +117,17 @@ end
 function love.draw()
 
      if state == "title" then
-          love.graphics.printf("ping pong", win_width/2, win_height/2, "center")
-          love.graphics.printf("press space to start", win_width/2, win_height/2 - 10, "center")
+          love.graphics.printf("ping pong", 0, win_height/2, win_width/2, "center")
+          love.graphics.printf("press space to start", win_width/2, win_height/2 - 10, win_width/2, "center")
      elseif state=="win" then
-          love.graphics.printf(  "wins!", win_width/2, win_height/2 - 20, "center")
+          if winner == "player1" then
+               love.graphics.printf("player 1wins!", win_width/2, win_height/2 - 20, win_width/2, "center")
+               love.graphics.printf("press space for rematch!", win_width/2, win_height/2 - 20, win_width/2 - 10, "center")
+          elseif winner=="player2" then
+               love.graphics.printf("player 2 wins!", win_width/2, win_height/2 - 20, win_width/2, "center")
+               love.graphics.printf("press space for rematch!", win_width/2, win_height/2 - 20, win_width/2 - 10, "center")
+          end
+          
      end
      
 
