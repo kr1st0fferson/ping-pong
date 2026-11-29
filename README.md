@@ -19,11 +19,11 @@ The game isnt perfect, and has one or two minor bugs. BUT!! its primary function
 
 1. Download the zip file. 
 2. Extract the zip file. 
-3. Double click "ping-pong.app" 
+3. Double click "ping-pong.app".
  
 **if your MacOS doesnt run the application:**
 1. Go to System Preferences.
-2. Click Security and Privacy
+2. Click Security and Privacy.
 3. Click the lock to make changes.
 4. under "Allow apps downloaded from:", you should find my game mentioned there. simply let your laptop know that my game is safe to run lol. 
 
