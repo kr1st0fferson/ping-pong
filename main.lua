@@ -2,6 +2,11 @@ function love.load()
      local state = "title"
      local winner = nil
 
+     wf = require("libraries/windfield")
+     world = wf.newWorld()
+     ground = world:newRectangleCollider(100,400, 600, 100)
+     ground:setType('static')
+
     win_height = 600
     win_width = 800
 
@@ -34,6 +39,8 @@ function love.load()
 end
 
 function love.update(dt)
+     world:update(dt)
+
    if love.keyboard.isDown("up") then
         player2.y = player2.y - (player2.speed * dt)
    end
@@ -75,13 +82,13 @@ function love.update(dt)
    end
 
    -- score 1 point 
-   if ball.x + ball.width + ball.height < 0 then
+   if ball.x + ball.width + ball.height< 0  then
           player2.score = player2.score + 1
 
    elseif ball.x + ball.width + ball.height > win_height then
           player1.score = player1.score + 1
    end
-
+   
 
    -- win screen
    if player1.score >= score_to_win then
@@ -93,7 +100,15 @@ function love.update(dt)
    end
 end
 
+local gayvalue = true
+
+if gayvalue == true then
+     gayvalue = false 
+end
+
 function love.draw()
+     world:draw()
+
      -- net between the two paddles
      love.graphics.setColor(1,1,1)
      for y = 0, win_height, 40 do  -- for i = 0 to win_height step 40
