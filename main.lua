@@ -49,6 +49,11 @@ local function serveBall()
      ball.y = win_height - (ball.width + ball.height) /2
 end
 
+local function stopServe()
+     ball.x = -10
+     ball.y = 0
+end
+
 function love.update(dt)
 
    if love.keyboard.isDown("up") then
@@ -105,31 +110,32 @@ function love.update(dt)
 
    -- win screen
    if player1.score >= score_to_win then
-     winner = "player1"
+     winner = "player 1"
      state = "win"
+     stopServe()
    elseif player2.score >= score_to_win then
-     winner = "player2"
+     winner = "player 2"
      state = "win"
+     stopServe()
    end
 
 end
 
 function love.draw()
+     local function write(text, y)
+          love.graphics.printf(text, 0, y, win_height, "center")
+     end
 
      if state == "title" then
-          love.graphics.printf("ping pong", 0, win_height/2, win_width/2, "center")
-          love.graphics.printf("press space to start", win_width/2, win_height/2 - 10, win_width/2, "center")
-     elseif state=="win" then
-          if winner == "player1" then
-               love.graphics.printf("player 1wins!", win_width/2, win_height/2 - 20, win_width/2, "center")
-               love.graphics.printf("press space for rematch!", win_width/2, win_height/2 - 20, win_width/2 - 10, "center")
-          elseif winner=="player2" then
-               love.graphics.printf("player 2 wins!", win_width/2, win_height/2 - 20, win_width/2, "center")
-               love.graphics.printf("press space for rematch!", win_width/2, win_height/2 - 20, win_width/2 - 10, "center")
-          end
+          write("ping pong", win_height/2 - 30)
+          write("w/s for player 1", win_height/2-10)
+          write("up/down for player2", win_height/2+10)
+
+     elseif state == "win" then
+          write(winner .. " wins!", win_height/2-100)
+          write("press space to play again", win_height/2-80)
           
      end
-     
 
      -- net between the two paddles
      love.graphics.setColor(1,1,1)
