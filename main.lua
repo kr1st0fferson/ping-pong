@@ -2,17 +2,10 @@ function love.load()
      local state = "title"
      local winner = nil
 
-     wf = require("libraries/windfield")
-     world = wf.newWorld(0, 0)
-     ground = world:newRectangleCollider(100,400, 600, 100)
-     ground:setType('static')
-
     win_height = 600
     win_width = 800
 
     player1= {}
-    player1.collider= world: newRectangleCollider(400, 250, 10, 90)
-    player1.collider: setFixedRotation(true)
     player1.x = 10
     player1.y = 300
     player1.width = 10
@@ -40,29 +33,44 @@ function love.load()
     score_to_win = 5
 end
 
+-- clamp
+local function clamp(value, min, max)
+     if value < min then
+          return min
+     
+     elseif value > max then
+          return max
+     else
+          return value
+     end
+end
+
 function love.update(dt)
-     local vy = 0
 
    if love.keyboard.isDown("up") then
         player2.y = player2.y - (player2.speed * dt)
+        player2.y = clamp(player2.y, 0, win_height)
    end
 
    if love.keyboard.isDown("down") then
         player2.y = player2.y + (player2.speed * dt)
+        player2.y = clamp(player2.y, 0, win_height)
    end
 
    if love.keyboard.isDown("w") then
-        vy = vy * (player1.speed * dt)
+        player1.y = player1.y - (player1.speed * dt)
+        player1.y = clamp(player1.y, 0, win_height)
    end
 
    if love.keyboard.isDown("s") then
         player1.y = player1.y + (player1.speed *dt)
+        player1.y= clamp(player1.y, 0, win_height)
    end
 
---[[    -- paddles wont go offscreen
-   player1.y = math.max(0, math.min(win_height - player1.height, player1.y))
-   player2.y = math.max(0, math.min(win_height - player2.height, player2.y)) ]]
+   
+   clamp(player2.y, 0, win_height)
 
+   -- movement of the ball
    ball.x = ball.x + ball.dx * ball.speed * dt
    ball.y = ball.y + ball.dy * ball.speed * dt
 
@@ -83,15 +91,11 @@ function love.update(dt)
         ball.dx = -ball.dx
    end
 
-     world:update(dt)
-     player1.y = player1.collider: getY()
-     player1.x = player1.collider: getX()
-
    -- score 1 point 
-   if ball.x + ball.width + ball.height< 0  then
+   if ball.x + ball.width + ball.height < 0  then
           player2.score = player2.score + 1
 
-   elseif ball.x + ball.width + ball.height > win_height then
+   elseif ball.x + ball.width + ball.height > win_width then
           player1.score = player1.score + 1
    end
    
@@ -104,12 +108,6 @@ function love.update(dt)
           winner = "player 2"
           state = "win"
    end
-end
-
-local gayvalue = true
-
-if gayvalue == true then
-     gayvalue = false 
 end
 
 function love.draw()
@@ -138,7 +136,6 @@ function love.draw()
     love.graphics.printf(tostring(player1.score), 0, 20, win_width/2 - 30, "right")
     love.graphics.printf(tostring(player2.score), win_width/2+30, 20, win_width/2 +30, "left")
 
-    world:draw()
 end
 
 function checkCollision(a, b)
