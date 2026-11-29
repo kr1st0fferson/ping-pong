@@ -37,10 +37,9 @@ end
 local function clamp(value, min, max)
      if value < min then
           return min
-     
      elseif value > max then
           return max
-     else
+     else 
           return value
      end
 end
@@ -63,12 +62,10 @@ function love.update(dt)
    end
 
    if love.keyboard.isDown("s") then
-        player1.y = player1.y + (player1.speed *dt)
-        player1.y= clamp(player1.y, 0, win_height)
-   end
+        player1.y = player1.y + (player1.speed * dt)
+        player1.y = clamp(player1.y, 0, win_height)
 
-   
-   clamp(player2.y, 0, win_height)
+   end
 
    -- movement of the ball
    ball.x = ball.x + ball.dx * ball.speed * dt
@@ -94,9 +91,13 @@ function love.update(dt)
    -- score 1 point 
    if ball.x + ball.width + ball.height < 0  then
           player2.score = player2.score + 1
+          ball.x = 400
+          ball.y = 400
 
    elseif ball.x + ball.width + ball.height > win_width then
           player1.score = player1.score + 1
+          ball.x = 400
+          ball.y = 400
    end
    
 
