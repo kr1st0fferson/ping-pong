@@ -21,7 +21,7 @@ The game isnt perfect, and has one or two minor bugs. BUT!! its primary function
 2. Extract the zip file. 
 3. Double click "ping-pong.app" 
  
-**if your MacOS doesnt run the application and says its unsafe to run:**
+**if your MacOS doesnt run the application:**
 1. Go to System Preferences.
 2. Click Security and Privacy
 3. Click the lock to make changes.
