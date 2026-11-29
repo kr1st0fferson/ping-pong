@@ -27,5 +27,5 @@ badabing badaboom, it should start working! (hopefully)
 
 
 ## Screenshot: 
----
-<img>/Users/ziggystardust/workspace/love2d/screenshot.png</img>
+
+<img src="screenshot.png" alt="screenshot">
