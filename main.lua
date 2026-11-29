@@ -45,8 +45,8 @@ local function clamp(value, min, max)
 end
 
 local function serveBall()
-     ball.x = win_height - (ball.width + ball.height) / 2
-     ball.y = win_height - (ball.width + ball.height) /2
+     ball.x = win_width/2
+     ball.y = 0
 end
 
 local function stopServe()
