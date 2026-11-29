@@ -45,9 +45,8 @@ local function clamp(value, min, max)
 end
 
 local function serveBall()
-     ball.x = 400
-     ball.y = win_height/2
-     ball.dx = -ball.dx
+     ball.x = win_height - (ball.width + ball.height) / 2
+     ball.y = win_height - (ball.width + ball.height) /2
 end
 
 function love.update(dt)
@@ -81,16 +80,16 @@ function love.update(dt)
    if ball.y < 0 then
         ball.y = 0
         ball.dy = -ball.dy --[[ flips in the vertical direction ]]
-   elseif ball.y + ball.width + ball.height > win_height then 
+   elseif ball.y + ball.width + ball.height > win_height then
         ball.y = win_height - (ball.width + ball.height)
         ball.dy = -ball.dy
    end
 
-   if checkCollision(player1, ball) then
+   if checkCollision(player1, ball) then          -- if ball hits the paddle
         ball.dx = -ball.dx
    end
 
-   if checkCollision(player2, ball) then
+   if checkCollision(player2, ball) then          -- if ball hits the paddle 
         ball.dx = -ball.dx
    end
 
@@ -103,16 +102,7 @@ function love.update(dt)
           player1.score = player1.score + 1
           serveBall()
    end
-   
 
-   -- win screen
-   if player1.score >= score_to_win then
-          winner = "player 1"
-          state = "win"
-   elseif player2.score >= score_to_win then
-          winner = "player 2"
-          state = "win"
-   end
 end
 
 function love.draw()
