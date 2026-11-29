@@ -11,7 +11,7 @@ function love.load()
     win_width = 800
 
     player1= {}
-    player1.collider= world: newRectangleCollider(10, 300, 10, 90)
+    player1.collider= world: newRectangleCollider(400, 250, 10, 90)
     player1.collider: setFixedRotation(true)
     player1.x = 10
     player1.y = 300
@@ -41,6 +41,7 @@ function love.load()
 end
 
 function love.update(dt)
+     local vy = 0
 
    if love.keyboard.isDown("up") then
         player2.y = player2.y - (player2.speed * dt)
@@ -51,7 +52,7 @@ function love.update(dt)
    end
 
    if love.keyboard.isDown("w") then
-        player1.y = player1.y - (player1.speed * dt)
+        vy = vy * (player1.speed * dt)
    end
 
    if love.keyboard.isDown("s") then
@@ -74,10 +75,6 @@ function love.update(dt)
         ball.dy = -ball.dy
    end
 
-     world:update(dt)
-     player1.x = player1.collider: getX()
-     player1.y = player1.collider: getY()
-
    if checkCollision(player1, ball) then
         ball.dx = -ball.dx
    end
@@ -85,6 +82,10 @@ function love.update(dt)
    if checkCollision(player2, ball) then
         ball.dx = -ball.dx
    end
+
+     world:update(dt)
+     player1.y = player1.collider: getY()
+     player1.x = player1.collider: getX()
 
    -- score 1 point 
    if ball.x + ball.width + ball.height< 0  then
